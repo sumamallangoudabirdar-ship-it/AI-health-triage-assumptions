@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - AI Visual Triage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .data-label { color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.25rem; display: block; }
+        .data-value { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; display: block; }
+        .result-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #000;
+        }
+        .confidence-ring {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <div class="container animate-fade">
+        <nav class="nav-bar">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <img src="assets/logo.png" alt="Logo" style="width: 40px; height: 40px; object-fit: contain;">
+                <strong style="font-size: 1.25rem; letter-spacing: -0.02em;">TriagePortal</strong>
+            </div>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="intake.html" class="nav-link">New Intake</a>
+                <a href="#" onclick="logout()" class="nav-link" style="color: var(--accent);">Logout</a>
+            </div>
+        </nav>
+
+        <div class="glass-card">
+            <h1 style="text-align: left; margin-bottom: 2rem;">Analysis Summary</h1>
+            
+            <div class="result-grid">
+                <div>
+                    <div class="result-image-container">
+                        <img id="res-image" class="result-image" alt="Analyzed Scan" style="margin-bottom: 0;">
+                        <div class="confidence-ring">
+                            <span class="data-label" style="margin-bottom: 0;">AI Confidence</span>
+                            <span id="confidence" style="font-weight: 800; color: var(--primary);">0%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 1.5rem; color: var(--text-main); font-weight: 600;">Clinical Data</h3>
+                    
+                    <span class="data-label">Patient Name</span>
+                    <span id="p-name" class="data-value">-</span>
+                    
+                    <div style="display: flex; gap: 2rem;">
+                        <div>
+                            <span class="data-label">Age</span>
+                            <span id="p-age" class="data-value">-</span>
+                        </div>
+                        <div>
+                            <span class="data-label">AI Status</span>
+                            <span id="pred-label" class="urgency-badge">Loading...</span>
+                        </div>
+                    </div>
+                    
+                    <span class="data-label">Reported Symptoms</span>
+                    <p id="p-symptoms" style="margin-bottom: 1.5rem; font-size: 0.95rem; color: var(--text-dim);"></p>
+                    
+                    <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 16px;">
+                        <span class="data-label" style="color: var(--primary);">System Recommendation</span>
+                        <p id="recommendation" style="font-weight: 600; line-height: 1.4;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; display: flex; gap: 1rem;">
+                <button onclick="window.print()" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; width: auto; padding: 0.75rem 2rem;">Print Full Report</button>
+                <button onclick="window.location.href='intake.html'" style="width: auto; padding: 0.75rem 2rem; flex-grow: 1;">Finalize Case & Next Patient</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        checkAuth();
+        window.onload = loadResults;
+    </script>
+</body>
+</html>
